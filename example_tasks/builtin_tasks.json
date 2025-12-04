@@ -1,0 +1,699 @@
+[
+  {
+    "task_id": "lru_cache",
+    "title": "LRU Cache Implementation",
+    "description": "Design and implement a data structure for a Least Recently Used (LRU) cache. The cache should support two operations: get and put. The get operation retrieves the value of a key if the key exists in the cache, otherwise returns -1. The put operation updates the value of a key if it exists, or inserts the key-value pair if it doesn't exist. When the cache reaches its capacity, it should invalidate the least recently used item before inserting a new item.",
+    "difficulty": "medium",
+    "function_name": "LRUCache",
+    "function_signature": "class LRUCache:\n    def __init__(self, capacity: int):\n        pass\n\n    def get(self, key: int) -> int:\n        pass\n\n    def put(self, key: int, value: int) -> None:\n        pass",
+    "params_hint": "capacity (int): Maximum number of items the cache can hold",
+    "return_hint": "get() returns the value or -1 if not found; put() returns None",
+    "requirements": [
+      "Implement the LRUCache class with __init__, get, and put methods",
+      "The cache should have O(1) time complexity for both get and put operations",
+      "When capacity is exceeded, evict the least recently used item",
+      "Both get and put operations should mark the item as recently used"
+    ],
+    "examples": [
+      {
+        "input": "LRUCache(2), put(1, 1), put(2, 2), get(1), put(3, 3), get(2), put(4, 4), get(1), get(3), get(4)",
+        "output": "[None, None, None, 1, None, -1, None, -1, 3, 4]",
+        "explanation": "Cache capacity is 2. After put(3,3), key 2 is evicted as LRU. After put(4,4), key 1 is evicted."
+      }
+    ],
+    "constraints": [
+      "1 <= capacity <= 3000",
+      "0 <= key <= 10000",
+      "0 <= value <= 100000",
+      "At most 200000 calls will be made to get and put"
+    ],
+    "hints": [
+      "Consider using a combination of a hash map and a doubly linked list",
+      "The hash map provides O(1) lookup",
+      "The doubly linked list maintains the order of usage",
+      "Python's OrderedDict can also be used for a simpler implementation"
+    ],
+    "test_cases": [
+      {
+        "input": [
+          "init",
+          2
+        ],
+        "expected": null,
+        "description": "Initialize cache with capacity 2"
+      }
+    ],
+    "edge_cases": [
+      {
+        "input": [
+          "capacity_one"
+        ],
+        "expected": "special",
+        "description": "Cache with capacity 1 should work correctly"
+      }
+    ]
+  },
+  {
+    "task_id": "two_sum",
+    "title": "Two Sum",
+    "description": "Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target. You may assume that each input would have exactly one solution, and you may not use the same element twice. You can return the answer in any order.",
+    "difficulty": "easy",
+    "function_name": "two_sum",
+    "function_signature": "def two_sum(nums: list[int], target: int) -> list[int]:",
+    "params_hint": "nums (list[int]): Array of integers; target (int): Target sum",
+    "return_hint": "list[int]: Indices of the two numbers that add up to target",
+    "requirements": [
+      "Return the indices of two numbers that sum to target",
+      "Each input has exactly one solution",
+      "Cannot use the same element twice",
+      "Return answer in any order"
+    ],
+    "examples": [
+      {
+        "input": "nums = [2, 7, 11, 15], target = 9",
+        "output": "[0, 1]",
+        "explanation": "nums[0] + nums[1] = 2 + 7 = 9"
+      },
+      {
+        "input": "nums = [3, 2, 4], target = 6",
+        "output": "[1, 2]",
+        "explanation": "nums[1] + nums[2] = 2 + 4 = 6"
+      },
+      {
+        "input": "nums = [3, 3], target = 6",
+        "output": "[0, 1]",
+        "explanation": "nums[0] + nums[1] = 3 + 3 = 6"
+      }
+    ],
+    "constraints": [
+      "2 <= nums.length <= 10^4",
+      "-10^9 <= nums[i] <= 10^9",
+      "-10^9 <= target <= 10^9",
+      "Only one valid answer exists"
+    ],
+    "hints": [
+      "A brute force approach would check every pair - O(n^2) time",
+      "Can you use a hash map to achieve O(n) time complexity?",
+      "For each number, check if target - number exists in the hash map"
+    ],
+    "test_cases": [
+      {
+        "input": [
+          [
+            2,
+            7,
+            11,
+            15
+          ],
+          9
+        ],
+        "expected": [
+          0,
+          1
+        ],
+        "description": "Basic case: first two elements sum to target"
+      },
+      {
+        "input": [
+          [
+            3,
+            2,
+            4
+          ],
+          6
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "description": "Solution not at the beginning"
+      },
+      {
+        "input": [
+          [
+            3,
+            3
+          ],
+          6
+        ],
+        "expected": [
+          0,
+          1
+        ],
+        "description": "Duplicate values that sum to target"
+      }
+    ],
+    "edge_cases": [
+      {
+        "input": [
+          [
+            1,
+            2
+          ],
+          3
+        ],
+        "expected": [
+          0,
+          1
+        ],
+        "description": "Minimum length array"
+      },
+      {
+        "input": [
+          [
+            -1,
+            -2,
+            -3,
+            -4,
+            -5
+          ],
+          -8
+        ],
+        "expected": [
+          2,
+          4
+        ],
+        "description": "Negative numbers"
+      }
+    ]
+  },
+  {
+    "task_id": "min_operations_equalize_subarrays",
+    "title": "Minimum Operations to Equalize Subarrays",
+    "description": "You are given an integer array nums and an integer k. In one operation, you can increase or decrease any element of nums by exactly k. You are also given a 2D integer array queries, where each queries[i] = [l_i, r_i]. For each query, find the minimum number of operations required to make all elements in the subarray nums[l_i..r_i] equal. If it is impossible, the answer for that query is -1. Return an array ans, where ans[i] is the answer for the i-th query.",
+    "difficulty": "hard",
+    "function_name": "min_operations",
+    "function_signature": "def min_operations(nums: list[int], k: int, queries: list[list[int]]) -> list[int]:",
+    "params_hint": "nums (list[int]): The input array; k (int): The step size for operations; queries (list[list[int]]): List of [l, r] subarray queries",
+    "return_hint": "list[int]: Minimum operations for each query, or -1 if impossible",
+    "requirements": [
+      "For each query [l, r], find minimum operations to make nums[l..r] all equal",
+      "Each operation increases or decreases an element by exactly k",
+      "Return -1 for a query if it's impossible to equalize the subarray",
+      "Elements can only be equalized if their differences are divisible by k"
+    ],
+    "examples": [
+      {
+        "input": "nums = [1, 4, 7], k = 3, queries = [[0, 1], [0, 2]]",
+        "output": "[1, 2]",
+        "explanation": "For [0,1]: nums[0] + k = 1 + 3 = 4 = nums[1], so 1 operation. For [0,2]: nums[0] + k = 4, nums[2] - k = 4, so 2 operations."
+      },
+      {
+        "input": "nums = [1, 2, 4], k = 2, queries = [[0, 2], [0, 0], [1, 2]]",
+        "output": "[-1, 0, 1]",
+        "explanation": "For [0,2]: 1 and 2 differ by 1, not divisible by k=2, impossible. For [0,0]: single element, already equal. For [1,2]: nums[1] + k = 4 = nums[2]."
+      }
+    ],
+    "constraints": [
+      "1 <= n == nums.length <= 4 * 10^4",
+      "1 <= nums[i] <= 10^9",
+      "1 <= k <= 10^9",
+      "1 <= queries.length <= 4 * 10^4",
+      "queries[i] = [l_i, r_i]",
+      "0 <= l_i <= r_i <= n - 1"
+    ],
+    "hints": [
+      "Two elements can be made equal only if their difference is divisible by k",
+      "All elements in a subarray must have the same remainder when divided by k",
+      "The optimal target value to equalize to is the median of the subarray (in terms of operations)",
+      "Consider grouping elements by their remainder mod k"
+    ],
+    "test_cases": [
+      {
+        "input": [
+          [
+            1,
+            4,
+            7
+          ],
+          3,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "description": "Basic case with possible equalizations"
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            4
+          ],
+          2,
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": [
+          -1,
+          0,
+          1
+        ],
+        "description": "Mix of impossible, trivial, and possible queries"
+      },
+      {
+        "input": [
+          [
+            5,
+            5,
+            5
+          ],
+          1,
+          [
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "expected": [
+          0
+        ],
+        "description": "Already equal subarray"
+      }
+    ],
+    "edge_cases": [
+      {
+        "input": [
+          [
+            1
+          ],
+          1,
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": [
+          0
+        ],
+        "description": "Single element array"
+      },
+      {
+        "input": [
+          [
+            1,
+            3,
+            5,
+            7
+          ],
+          2,
+          [
+            [
+              0,
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          4
+        ],
+        "description": "All elements have same remainder mod k"
+      },
+      {
+        "input": [
+          [
+            1,
+            2
+          ],
+          3,
+          [
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          -1
+        ],
+        "description": "Impossible - difference not divisible by k"
+      }
+    ]
+  },
+  {
+    "task_id": "maximum_substrings_with_distinct_start",
+    "title": "Maximum Substrings With Distinct Start",
+    "description": "You are given a string s consisting of lowercase English letters. Return an integer denoting the maximum number of substrings you can split s into such that each substring starts with a distinct character (i.e., no two substrings start with the same character).",
+    "difficulty": "medium",
+    "function_name": "max_substrings_distinct_start",
+    "function_signature": "def max_substrings_distinct_start(s: str) -> int:",
+    "starter_code": "def max_substrings_distinct_start(s: str) -> int:\n    pass",
+    "params_hint": "s: A string consisting of lowercase English letters.",
+    "return_hint": "An integer representing the maximum number of substrings that can be formed, such that each substring starts with a distinct character.",
+    "requirements": [
+      "Split the given string s into one or more contiguous substrings.",
+      "Each substring must start with a character unique among all substring starting characters.",
+      "Maximize the total number of substrings in the split."
+    ],
+    "examples": [
+      {
+        "input": "s = \"abab\"",
+        "output": "2",
+        "explanation": "The unique characters in \"abab\" are 'a' and 'b'. We can split \"abab\" into \"a\" and \"bab\". The first substring starts with 'a', and the second starts with 'b'. These are distinct, giving a count of 2. It is not possible to achieve more than 2 distinct starting characters."
+      },
+      {
+        "input": "s = \"abcd\"",
+        "output": "4",
+        "explanation": "The unique characters in \"abcd\" are 'a', 'b', 'c', and 'd'. We can split \"abcd\" into \"a\", \"b\", \"c\", and \"d\". Each substring starts with a distinct character, giving a count of 4. This is the maximum possible as there are only 4 unique characters in the string."
+      },
+      {
+        "input": "s = \"aaaa\"",
+        "output": "1",
+        "explanation": "The only unique character in \"aaaa\" is 'a'. We must split it into a single substring, \"aaaa\", which starts with 'a'. Thus, the answer is 1."
+      }
+    ],
+    "constraints": [
+      "1 <= s.length <= 10^5",
+      "s consists of lowercase English letters."
+    ],
+    "hints": [
+      "The problem asks to maximize the number of substrings where each substring starts with a distinct character. This implies that the total number of distinct starting characters cannot exceed the number of unique characters present in the entire string s.",
+      "Consider if it's always possible to construct a valid partition that uses every unique character in s as a starting character for a substring. If a character 'c' appears at index 'i', can s[i] always be the start of a new substring?",
+      "To form 'k' substrings with distinct starting characters 'c_1, c_2, ..., c_k', you can find the first occurrence of each 'c_j' in 's'. Let these indices be 'idx_1 < idx_2 < ... < idx_k'. Then, you can partition 's' into `s[idx_1:idx_2]`, `s[idx_2:idx_3]`, ..., `s[idx_k:]`. This construction always yields a valid split.",
+      "Given the previous hints, the maximum number of substrings with distinct starting characters is simply the total count of unique characters in the input string s."
+    ],
+    "test_cases": [
+      {
+        "input": [
+          "abab"
+        ],
+        "expected": 2,
+        "description": "Example case with two distinct starting characters."
+      },
+      {
+        "input": [
+          "abcd"
+        ],
+        "expected": 4,
+        "description": "Example case with all distinct characters."
+      },
+      {
+        "input": [
+          "banana"
+        ],
+        "expected": 3,
+        "description": "String with 'b', 'a', 'n' as unique characters. Example split: [\"b\", \"an\", \"ana\"]"
+      }
+    ],
+    "edge_cases": [
+      {
+        "input": [
+          "a"
+        ],
+        "expected": 1,
+        "description": "Single character string."
+      },
+      {
+        "input": [
+          "aaaaa"
+        ],
+        "expected": 1,
+        "description": "String with all identical characters."
+      },
+      {
+        "input": [
+          "zyxw"
+        ],
+        "expected": 4,
+        "description": "String with distinct characters in reverse alphabetical order."
+      }
+    ]
+  },
+  {
+    "task_id": "count_elements_with_at_least_k_greater_values",
+    "title": "Count Elements With at Least K Greater Values",
+    "description": "You are given an integer array nums of length n and an integer k. An element in nums is said to be qualified if there exist at least k elements in the array that are strictly greater than it. Return an integer denoting the total number of qualified elements in nums.",
+    "difficulty": "medium",
+    "function_name": "count_elements",
+    "function_signature": "def count_elements(nums: list[int], k: int) -> int:",
+    "starter_code": "def count_elements(nums: list[int], k: int) -> int:\n    pass",
+    "params_hint": "nums: A list of integers. k: An integer representing the minimum number of strictly greater elements required for an element to be qualified.",
+    "return_hint": "An integer, the total number of qualified elements in nums.",
+    "requirements": [
+      "An element is 'qualified' if there are at least k elements in the array that are strictly greater than it.",
+      "Return the total count of such qualified elements."
+    ],
+    "examples": [
+      {
+        "input": "nums = [3,1,2], k = 1",
+        "output": "2",
+        "explanation": "The elements 1 and 2 each have at least k = 1 element greater than themselves (2 and 3 for 1; 3 for 2). No element is greater than 3. Therefore, the answer is 2."
+      },
+      {
+        "input": "nums = [5,5,5], k = 2",
+        "output": "0",
+        "explanation": "Since all elements are equal to 5, no element is strictly greater than any other. Thus, no element has at least k = 2 strictly greater elements. Therefore, the answer is 0."
+      }
+    ],
+    "constraints": [
+      "1 <= n == nums.length <= 10^5",
+      "1 <= nums[i] <= 10^9",
+      "0 <= k < n"
+    ],
+    "hints": [
+      "Consider sorting the array. How does sorting help in efficiently counting elements strictly greater than a given value?",
+      "After sorting, for an element `nums[i]`, the number of elements strictly greater than it can be found by looking at elements to its right. Be mindful of duplicate values.",
+      "If the array is sorted, the smallest `n - k` elements are the only ones that could potentially have `k` or more elements strictly greater than them.",
+      "The problem essentially asks you to find elements `x` such that there are at least `k` elements in `nums` that are larger than `x`. If you sort `nums`, say `sorted_nums`, then `sorted_nums[i]` has `(n - 1) - i` elements to its right. But you need to account for distinct values greater than it."
+    ],
+    "test_cases": [
+      {
+        "input": [
+          [
+            3,
+            1,
+            2
+          ],
+          1
+        ],
+        "expected": 2,
+        "description": "Example 1 from problem description."
+      },
+      {
+        "input": [
+          [
+            5,
+            5,
+            5
+          ],
+          2
+        ],
+        "expected": 0,
+        "description": "Example 2 from problem description, all elements are equal."
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          3
+        ],
+        "expected": 2,
+        "description": "Elements 1 and 2 are qualified (1 has [2,3,4,5] greater; 2 has [3,4,5] greater)."
+      }
+    ],
+    "edge_cases": [
+      {
+        "input": [
+          [
+            10,
+            20,
+            30,
+            40,
+            50
+          ],
+          0
+        ],
+        "expected": 5,
+        "description": "All elements are qualified when k is 0, as any element has at least 0 greater elements."
+      },
+      {
+        "input": [
+          [
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          1
+        ],
+        "expected": 0,
+        "description": "With k=1 and all identical elements, no element is strictly greater than another."
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          3
+        ],
+        "expected": 1,
+        "description": "Only 1 is qualified (greater: [2,3,4]). Other elements have fewer than 3 greater elements."
+      }
+    ]
+  },
+  {
+    "task_id": "minimum_absolute_distance_between_mirror_pairs",
+    "title": "Minimum Absolute Distance Between Mirror Pairs",
+    "description": "You are given an integer array nums.\nA mirror pair is a pair of indices (i, j) such that:0 <= i < j < nums.length, andreverse(nums[i]) == nums[j], where reverse(x) denotes the integer formed by reversing the digits of x. Leading zeros are omitted after reversing, for example reverse(120) = 21.Return the minimum absolute distance between the indices of any mirror pair. The absolute distance between indices i and j is abs(i - j).If no mirror pair exists, return -1.",
+    "difficulty": "medium",
+    "function_name": "min_mirror_pair_distance",
+    "function_signature": "def min_mirror_pair_distance(nums: List[int]) -> int:",
+    "starter_code": "from typing import List\n\ndef min_mirror_pair_distance(nums: List[int]) -> int:\n    pass",
+    "params_hint": "nums: A list of integers.",
+    "return_hint": "An integer representing the minimum absolute distance between any mirror pair, or -1 if no such pair exists.",
+    "requirements": [
+      "Identify mirror pairs based on the given definition: 0 <= i < j < nums.length and reverse(nums[i]) == nums[j].",
+      "Implement the `reverse(x)` function where leading zeros are omitted (e.g., reverse(120) = 21).",
+      "Calculate the absolute distance `abs(i - j)` for each mirror pair.",
+      "Return the smallest absolute distance found.",
+      "If no mirror pair exists in the array, return -1."
+    ],
+    "examples": [
+      {
+        "input": "nums = [12,21,45,33,54]",
+        "output": "1",
+        "explanation": "The mirror pairs are:\n(0, 1) since reverse(nums[0]) = reverse(12) = 21 = nums[1], giving an absolute distance abs(0 - 1) = 1.\n(2, 4) since reverse(nums[2]) = reverse(45) = 54 = nums[4], giving an absolute distance abs(2 - 4) = 2.\nThe minimum absolute distance among all pairs is 1."
+      },
+      {
+        "input": "nums = [120,21]",
+        "output": "1",
+        "explanation": "There is only one mirror pair (0, 1) since reverse(nums[0]) = reverse(120) = 21 = nums[1].\nThe minimum absolute distance is 1."
+      },
+      {
+        "input": "nums = [21,120]",
+        "output": "-1",
+        "explanation": "There are no mirror pairs in the array."
+      }
+    ],
+    "constraints": [
+      "1 <= nums.length <= 10^5",
+      "1 <= nums[i] <= 10^9"
+    ],
+    "hints": [
+      "Define a helper function `reverse_integer(x)` that converts the integer `x` to a string, reverses it, converts it back to an integer, effectively handling leading zeros (e.g., `reverse_integer(120)` should return `21`).",
+      "To efficiently find mirror pairs, consider using a hash map (dictionary). Keys could be the original numbers or their reversed versions, and values could be lists of indices where these numbers appear.",
+      "Iterate through `nums` with indices. For each `nums[i]`, calculate its reversed form, let's call it `reversed_val`. Then, check if `reversed_val` has appeared earlier in the array. If it has, calculate the distance.",
+      "A `defaultdict(list)` can be useful to store `value -> [indices]` mappings. Iterate through `nums`, calculate `reversed_nums[i]`. If `nums[i]` has appeared before, check if its reversed form equals one of the stored values. Or, store `reversed_val -> [indices]` for `nums[i]`. Then, when you iterate, check if `nums[i]` is in the map as a key (a reversed value of some other number)."
+    ],
+    "test_cases": [
+      {
+        "input": [
+          [
+            12,
+            21,
+            45,
+            33,
+            54
+          ]
+        ],
+        "expected": 1,
+        "description": "Multiple mirror pairs, minimum distance 1 (Example 1)"
+      },
+      {
+        "input": [
+          [
+            10,
+            1,
+            100,
+            10,
+            1
+          ]
+        ],
+        "expected": 1,
+        "description": "Multiple numbers and their reverses present, minimum distance 1"
+      },
+      {
+        "input": [
+          [
+            5,
+            50,
+            500,
+            5000,
+            50000
+          ]
+        ],
+        "expected": 1,
+        "description": "Numbers reversing to the same single digit, finding minimum distance"
+      }
+    ],
+    "edge_cases": [
+      {
+        "input": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "expected": -1,
+        "description": "Array with no mirror pairs"
+      },
+      {
+        "input": [
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": 1,
+        "description": "Array with two identical palindromic numbers forming a mirror pair"
+      },
+      {
+        "input": [
+          [
+            7
+          ]
+        ],
+        "expected": -1,
+        "description": "Single element array, no pair possible due to i < j constraint"
+      },
+      {
+        "input": [
+          [
+            123456789,
+            987654321
+          ]
+        ],
+        "expected": 1,
+        "description": "Large numbers that are mirrors of each other"
+      }
+    ]
+  }
+]

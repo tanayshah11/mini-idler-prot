@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mini-idler"
+version = "0.1.0"
+description = "AI-powered coding environment generator with RL-style iterative solving"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Mini-Idler Team" }]
+keywords = ["coding", "llm", "ai", "environment", "testing", "rl"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+
+dependencies = ["rich", "pytest", "google-genai", "python-dotenv", "pydantic"]
+
+[project.optional-dependencies]
+dev = ["ruff", "mypy"]
+
+[project.scripts]
+mini-idler = "mini_idler.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/founder-siege/idler"
+Repository = "https://github.com/founder-siege/idler"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mini_idler"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
